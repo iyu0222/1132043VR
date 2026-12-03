@@ -7,9 +7,10 @@ IN309 Virtual Reality course project (Unity 2022.3.62f3, XR Interaction Toolkit 
 - **Dialogue System**: speaker tag, typing effect, *Next* / *Close*, and a *Talk to the Guide* button to restart (`Assets/Scripts/DialogueManager.cs`).
 
 ## Week 13 – Talk to an NPC
-- **NPC**: Mixamo character (`Assets/NPC.fbx`, Humanoid rig, looping *Talking* clip) standing behind the dialogue box, facing the player.
+- **NPC**: Mixamo character (`Assets/NPC.fbx`, Humanoid rig, looping *Talking* clip) standing on the right side of the room, facing the player start, with the dialogue box in front of her.
 - **Animator**: `Assets/NPC_Animator.controller` plays the `mixamo_com` clip on start.
-- The dialogue system from Week 12 is unchanged: on Play the dialogue opens in front of the NPC; *Talk to the Guide* starts it again.
+- **Talk when near**: `DialogueManager.cs` checks the horizontal distance between the player (Main Camera) and the NPC. Within *Interaction Distance* (2 m) the *Talk to the Guide* button appears; clicking it starts the dialogue. Walking away hides the button and closes the dialogue.
+- *Auto Start When Near* (off by default in the scene) opens the dialogue automatically when the player comes close.
 
 ## Open the project
 1. Clone this repo.
